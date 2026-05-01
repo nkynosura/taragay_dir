@@ -1,0 +1,71 @@
+* { box-sizing: border-box; }
+
+body, html {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: #050a14;
+    overflow: hidden; font-family: 'Orbitron', sans-serif;
+}
+
+#game-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+
+#title-hud {
+    position: absolute; top: 20px; width: 100%; text-align: center;
+    z-index: 10; pointer-events: none;
+    color: #fff; font-size: 32px; font-weight: bold; letter-spacing: 2px;
+}
+
+#score-hud {
+    position: absolute; top: 30px; right: 40px;
+    z-index: 10; pointer-events: none;
+    color: #aaa; font-size: 20px;
+}
+
+.hud-panel {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 10; pointer-events: none;
+}
+
+.phase-title {
+    position: absolute; top: 120px; font-size: 20px; font-weight: bold;
+    padding: 8px 20px; border: 2px solid; border-radius: 8px;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(5px);
+}
+#phase1-hud .phase-title { right: 50px; }
+#phase2-hud .phase-title { left: 50px; }
+
+.fuel-container {
+    position: absolute; top: 200px; display: flex; flex-direction: column; font-size: 18px; font-weight: bold;
+}
+.fuel-bar-bg {
+    width: 40px; height: 300px; border: 2px solid; border-radius: 8px;
+    background: rgba(0,0,0,0.6); position: relative; overflow: hidden;
+    backdrop-filter: blur(5px);
+}
+.fuel-bar-fill {
+    position: absolute; bottom: 0; left: 0; width: 100%; transition: height 0.1s linear;
+}
+
+.telemetry {
+    position: absolute; bottom: 50px; font-size: 20px; color: #b0c4de;
+    background: rgba(0,0,0,0.6); padding: 20px; border-radius: 12px;
+    line-height: 1.6; border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(5px);
+}
+
+#ui-layer {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 20; display: flex; justify-content: center; align-items: center;
+}
+.glass-panel {
+    background: rgba(10, 20, 30, 0.85); backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 229, 255, 0.3); border-radius: 20px;
+    padding: 60px; text-align: center; color: #fff; box-shadow: 0 0 30px rgba(0,229,255,0.2);
+}
+.rocket-btn {
+    background: transparent; border: 2px solid #00e5ff; color: #00e5ff; font-weight: bold;
+    padding: 15px 40px; font-size: 20px; border-radius: 8px; cursor: pointer;
+    font-family: 'Orbitron', sans-serif; transition: all 0.3s;
+}
+.rocket-btn:hover {
+    background: #00e5ff; color: #000; box-shadow: 0 0 20px #00e5ff; transform: scale(1.05);
+}

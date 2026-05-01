@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUNA DESCENT: REBIRTH</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container"></div>
+    
+    <!-- MAIN TITLE -->
+    <div id="title-hud">
+        LUNA DESCENT:<br><span style="font-size: 0.6em; color: #00e5ff; letter-spacing: 5px;">REBIRTH</span>
+    </div>
+    <div id="score-hud">Score: 12,500</div>
+
+    <!-- PHASE 1 HUD (RIGHT) -->
+    <div id="phase1-hud" class="hud-panel" style="display: none;">
+        <div class="phase-title" style="color: #ff8800; border-color: #ff8800;">PHASE 1: LEGACY</div>
+        <div class="fuel-container" style="right: 50px; align-items: flex-end;">
+            <div style="color: #ff8800; margin-bottom: 10px;">FUEL: <span id="p1-fuel-text">30%</span></div>
+            <div class="fuel-bar-bg" style="border-color: #ff8800;">
+                <div id="p1-fuel-fill" class="fuel-bar-fill" style="background: #ff8800; height: 30%;"></div>
+            </div>
+        </div>
+        <div class="telemetry" style="right: 50px; text-align: right;">
+            <div>V-SPEED: <span id="p1-vspeed">-3 m/s</span></div>
+            <div>ALTITUDE: <span id="p1-alt">5m</span></div>
+        </div>
+    </div>
+
+    <!-- PHASE 2 HUD (LEFT) -->
+    <div id="phase2-hud" class="hud-panel" style="display: none;">
+        <div class="phase-title" style="color: #00e5ff; border-color: #00e5ff;">PHASE 2: THE FUTURE</div>
+        <div class="fuel-container" style="left: 50px; align-items: flex-start;">
+            <div style="color: #00e5ff; margin-bottom: 10px;">FUEL: <span id="p2-fuel-text">85%</span></div>
+            <div class="fuel-bar-bg" style="border-color: #00e5ff;">
+                <div id="p2-fuel-fill" class="fuel-bar-fill" style="background: #00e5ff; height: 85%;"></div>
+            </div>
+        </div>
+        <div class="telemetry" style="left: 50px; text-align: left;">
+            <div>V-SPEED: <span id="p2-vspeed">-10 m/s</span></div>
+            <div>ALTITUDE: <span id="p2-alt">50m</span></div>
+            <div id="hover-status" style="color: #33ff33; display: none;">HOVER MODE: ACTIVE</div>
+        </div>
+    </div>
+
+    <!-- MENU OVERLAY -->
+    <div id="ui-layer">
+        <div class="glass-panel">
+            <h1 style="color:#00e5ff; font-size:40px; margin-top:0;">LUNA DESCENT</h1>
+            <p style="color:#aaa;">Tamamen kodlanmış dinamik SVG varlıkları ile yeni nesil uzay simülasyonu.</p>
+            <div class="btn-container" style="margin-top:30px;">
+                <button class="rocket-btn" onclick="startGame()">
+                    GÖREVİ BAŞLAT
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.80.1/phaser.min.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
